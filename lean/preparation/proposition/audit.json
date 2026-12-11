@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At row zero the two boundary entries are zero and one. The first upper-diagonal formula agrees with the ordered branches in the original Maple definition.",
+      "clause": "upper-triangle-boundaries",
+      "conclusion": "The first and second functions of the starting pair implement the diagonal and first upper-diagonal values stated in the manuscript.",
+      "definitions": "The initial pair gives the distance-zero function as identically zero and the distance-one function as the alternating unit fraction. At distance one the original exponent is the row index plus two, giving the same parity as the Lean exponent.",
+      "dependencies": "The starting pair is explicit and uses rational zero, natural powers of negative one evaluated in the rationals and rational division, with the row index cast to a rational.",
+      "hypotheses": "Nonnegative row indices come from the natural-number domain. Row index plus one is positive in the rational denominator for every boundary entry.",
+      "nonvacuity": "Each natural row has both boundary entries, and the fraction on the first upper diagonal has a positive denominator in every row.",
+      "quantifiers": "The boundary columns are defined for every natural row index. The displayed condition that the column index is at least the row index becomes an arbitrary natural distance from that row.",
+      "scope_and_credit": "The entry heading and the Maple program establish the two boundary values of Curtz’s array. The domain covers the upper triangle used by the first-row conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At distance two the same-row distance-one value is added to the next-row diagonal value. Both inputs remain in the upper-triangle domain.",
+      "clause": "interior-recurrence",
+      "conclusion": "The new column sums the preceding distance value at the same row and the earlier distance value at the next row. The new pair retains the preceding column as its first component.",
+      "definitions": "With d the distance from the diagonal, the source term at row m plus one and absolute column n minus one has distance d minus two. The same-row term at column n minus one has distance d minus one.",
+      "dependencies": "Natural-number recursion supplies the adjacent pair at each step. Each update uses function application and addition of rational entries.",
+      "hypotheses": "The source requirement that the column is at least the row plus two gives two existing distance columns. The ordered Maple branches reserve distances zero and one for the stated initial values.",
+      "nonvacuity": "The initial pair determines distance two, and each subsequent step reads two already determined distance columns. This constructs the required entries for every natural distance.",
+      "quantifiers": "The step is applied for every pair of successive distance columns and defines the new value for every natural row index.",
+      "scope_and_credit": "The recurrence is the upper-triangle branch of the source definition. This branch is closed on its stated domain and suffices to define every first-row entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The starting entry is rational zero, whose canonical numerator is zero. Negative rationals supply negative numerators because their reduced denominators are positive.",
+      "clause": "signed-row-zero-numerator",
+      "conclusion": "The expression selected in Lean is the signed numerator of the first-row rational value at the same sequence index as in the manuscript.",
+      "definitions": "The first projection of the column state gives the rational value at the specified distance, and evaluation at row zero selects the first row. Rational num takes its canonical signed integer numerator.",
+      "dependencies": "This rendering relies on the rational numerator projection and on the first column of the adjacent pair constructed by natural-number recursion.",
+      "hypotheses": "The positive denominator and lowest-terms conditions describe the canonical rational representation. They require no additional hypothesis on the first-row entries.",
+      "nonvacuity": "Every rational first-row value has a canonical reduced numerator, including the zero and negative values explicitly displayed in the source examples.",
+      "quantifiers": "The numerator function is defined for each natural sequence index. At row zero the distance from the diagonal equals the original absolute column index.",
+      "scope_and_credit": "The original Comments paragraph asks about the first-row numerators. The separate Formula conjecture applies the positive denominator projection to the same row.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The block with index zero agrees with the first six rational values listed in Comments. The fifth position in that block is zero and the sixth has a negative numerator.",
+      "clause": "universal-six-block-pattern",
+      "conclusion": "Lean states the positive conjecture as equality with the ordered integer tuple zero, one, one, one, zero and negative one. A proof of this equality for every block resolves the original assertion.",
+      "definitions": "The six tuple coordinates use the same signed numerator function at six consecutive sequence indices. The starts are precisely the nonnegative multiples of six.",
+      "dependencies": "The tuple equality uses the frozen recurrence and rational numerator function alone. The separate pinned exact-value theorem is prior proof evidence for all six entries of every block.",
+      "hypotheses": "The source fixes an offset of zero and uses the defined first-row sequence. The conjectural equality carries no extra premise or finite cutoff.",
+      "nonvacuity": "The offset and the explicit sequence values exhibit the first block. Every subsequent natural index determines a block of six well-defined rational entries.",
+      "quantifiers": "The universal block index ranges over all natural numbers, including zero. The six positions are read in order from the start of each block.",
+      "scope_and_credit": "The last Comments paragraph contains the standalone numerator conjecture in the entry credited to Paul Curtz. The later TrureTuring theorem gives the exact rational values from which it follows.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3e743120951856dd70db9e8e093bc9a536a634aaba40e0682d989271a416f1bc",
+  "repository": "lean4human/L4H-20261211-234059-AFB7-CurtzNumeratorPeriodicityConjecture",
+  "reviewer_operation": "site-review-VRTPpzWio8lkagCtlpGB7-emP4gHomcWGNZ8bM37m18",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS heading, Offset section, ordered Maple branches, and final Comments paragraph jointly fix the boundary values, interior recurrence, starting index and complete numerator block. The anchored manuscript clauses cover those data and the signed numerator extraction. The universal tuple equality states the conjectured block at every start from zero and in the original sign and order. The denominator conjecture is stated separately in the Formula section. The pinned exact-value proof is cited as a later result covering the complete numerator assertion.",
+  "source_digest": "c651b4291f873824ba618f35dc447e0ec6031c708bfc77a34bef77772f83e94a",
+  "target_id": "proposition"
+}

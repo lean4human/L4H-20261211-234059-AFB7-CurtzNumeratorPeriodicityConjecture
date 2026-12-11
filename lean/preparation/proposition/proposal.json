@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $B(m,n)$ be the upper triangular array of rational numbers indexed by $0\\le m\\le n$. Its entries are defined by\n$$\n\\begin{aligned}\nB(m,m)&=0,\\\\\nB(m,m+1)&=\\frac{(-1)^m}{m+1},\\\\",
+      "id": "upper-triangle-boundaries",
+      "lean_fragment": "  let columns : ℕ → (ℕ → ℚ) × (ℕ → ℚ) :=\n    Nat.rec (motive := fun _ => (ℕ → ℚ) × (ℕ → ℚ))\n      ((fun _ => 0), fun m => (-1) ^ m / (m + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "B(m,n)&=B(m+1,n-1)+B(m,n-1)\\qquad(n\\ge m+2).",
+      "id": "interior-recurrence",
+      "lean_fragment": "      (fun _ previous => (previous.2, fun m => previous.2 m + previous.1 (m + 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $u(n)$ be the signed numerator of $B(0,n)$ in lowest terms with positive denominator. In particular, zero has numerator $0$. Prove that for every nonnegative integer $k$,",
+      "id": "signed-row-zero-numerator",
+      "lean_fragment": "  let numerator : ℕ → ℤ := fun n => ((columns n).1 0).num",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $u(n)$ be the signed numerator of $B(0,n)$ in lowest terms with positive denominator. In particular, zero has numerator $0$. Prove that for every nonnegative integer $k$,\n$$\n(u(6k),u(6k+1),u(6k+2),u(6k+3),u(6k+4),u(6k+5))\n=(0,1,1,1,0,-1).\n$$",
+      "id": "universal-six-block-pattern",
+      "lean_fragment": "  ∀ k : ℕ,\n    (numerator (6 * k), numerator (6 * k + 1), numerator (6 * k + 2),\n      numerator (6 * k + 3), numerator (6 * k + 4), numerator (6 * k + 5)) =\n    (0, 1, 1, 1, 0, -1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9d4e56f3e4ec81ce71278f5c40a098e307085f82",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states the observed pattern as an equality of six signed numerators for every block starting at a nonnegative multiple of six.",
+      "credit": "Paul Curtz is credited as the author of the OEIS entry and the source of the numerator observation. The TrureTuring formal proof gives the exact first-row rational values and yields the numerator pattern.",
+      "motivation": "The recurrence produces varying denominators in the first row. Curtz observed that the signed numerators in lowest terms seem to repeat every six entries.",
+      "statement": "Let $B(m,n)$ be the upper triangular array of rational numbers indexed by $0\\le m\\le n$. Its entries are defined by\n$$\n\\begin{aligned}\nB(m,m)&=0,\\\\\nB(m,m+1)&=\\frac{(-1)^m}{m+1},\\\\\nB(m,n)&=B(m+1,n-1)+B(m,n-1)\\qquad(n\\ge m+2).\n\\end{aligned}\n$$\n\nLet $u(n)$ be the signed numerator of $B(0,n)$ in lowest terms with positive denominator. In particular, zero has numerator $0$. Prove that for every nonnegative integer $k$,\n$$\n(u(6k),u(6k+1),u(6k+2),u(6k+3),u(6k+4),u(6k+5))\n=(0,1,1,1,0,-1).\n$$",
+      "title": "The six-period numerator conjecture for Curtz’s rational array"
+    },
+    "zh": {
+      "contribution": "冻结命题从下标为零的项开始，对每个起始下标为六的非负整数倍的六项分组，逐项确定其带符号的最简分子。",
+      "credit": "原猜想见 Paul Curtz 署名的整数数列在线百科全书条目。TrureTuring 团队形式化证明了第一行各项的精确有理数值，该结果推出分子的周期规律。",
+      "motivation": "递推得到的第一行分母随下标变化。Curtz 观察到，约成最简分数后，带符号的分子似乎每隔六项重复。",
+      "statement": "设 $B(m,n)$ 是定义在 $0\\le m\\le n$ 上的有理数上三角数组，其各项由下列规则定义。\n$$\n\\begin{aligned}\nB(m,m)&=0,\\\\\nB(m,m+1)&=\\frac{(-1)^m}{m+1},\\\\\nB(m,n)&=B(m+1,n-1)+B(m,n-1)\\qquad(n\\ge m+2).\n\\end{aligned}\n$$\n\n将 $B(0,n)$ 写成分母为正的最简分数，记其带符号的分子为 $u(n)$。零的分子为 $0$。证明对每个非负整数 $k$，都有\n$$\n(u(6k),u(6k+1),u(6k+2),u(6k+3),u(6k+4),u(6k+5))\n=(0,1,1,1,0,-1).\n$$",
+      "title": "Curtz 有理数数组的分子六周期猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-234059-AFB7-CurtzNumeratorPeriodicityConjecture",
+  "review_scope": {
+    "boundary_cases": "The diagonal is zero. On the next diagonal the sign alternates and the denominator is the row index plus one, which is positive. The block at index zero is included, and rational zero has canonical numerator zero.",
+    "correspondence": {
+      "conclusion": "Every six-entry block starting at a nonnegative multiple of six has signed numerators zero, one, one, one, zero and negative one in that order.",
+      "correspondence": "At absolute column n and row m put d equal to n minus m. The recurrence then reads the entry at row m from distance d minus one and at row m plus one from distance d minus two. Lean advances this pair of distances and projects the signed numerator at row zero.",
+      "definitions": "The coordinate is the distance to the right of the diagonal. The state stores two consecutive distance columns of rational values. The canonical signed numerator at row zero is the integer numerator in lowest terms with positive denominator.",
+      "hypotheses": "All indices are nonnegative integers. The upper-triangle indexing enforces that the column is at least the row. The interior recurrence is applied at distances at least two, after the diagonal and first upper-diagonal values.",
+      "reviewer": "site-review-VRTPpzWio8lkagCtlpGB7-emP4gHomcWGNZ8bM37m18",
+      "scope": "The target covers the complete original Comments assertion about the first-row numerators. The Formula section independently proposes the six reduced denominator values. The fixed TrureTuring declaration proves exact rational values covering both.",
+      "source_statement": "The last Comments paragraph of OEIS A189733 independently conjectures a period of six for the first-row numerators and lists the signed block beginning with zero."
+    },
+    "dependencies": "The frozen proposition uses Mathlib natural numbers, rationals, integer numerators and ordinary recursion on natural numbers. The separate proof cites the pinned upstream theorem for the six exact rational values.",
+    "domains": "The source row, column and block indices are nonnegative. Lean represents the row, distance and block indices by natural numbers, the entries by rationals and the signed numerators by integers.",
+    "nonvacuity": "The two boundary columns and the strictly earlier distance inputs determine the whole upper triangle. There is a first block at index zero, and the source lists its rational entries explicitly.",
+    "preparer": "site-publication-9d4e56f3e4ec81ce71278f5c40a098e307085f82",
+    "reviewer": "site-review-VRTPpzWio8lkagCtlpGB7-emP4gHomcWGNZ8bM37m18",
+    "source_sha256": "c651b4291f873824ba618f35dc447e0ec6031c708bfc77a34bef77772f83e94a",
+    "target_digest": "d93b6c17a923abb0fe587293719c0a05fd8c4697d48fd4420c4ea58f5493160f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Curtz"
+    ],
+    "locator": "Last paragraph of the Comments section, which proposes a period of six for the first-row numerators. The title and the Maple section give the array and its boundary cases, and the Offset section starts the sequence at zero.",
+    "path": "README.md",
+    "prior_credit": "The TrureTuring team formally proved the exact first-row rational values in all six residue classes. Their reduced numerators give the conjectured pattern.",
+    "revision": "9d4e56f3e4ec81ce71278f5c40a098e307085f82",
+    "sha256": "c651b4291f873824ba618f35dc447e0ec6031c708bfc77a34bef77772f83e94a"
+  },
+  "source_digest": "c651b4291f873824ba618f35dc447e0ec6031c708bfc77a34bef77772f83e94a",
+  "sources": {
+    "README.md": {
+      "sha256": "c651b4291f873824ba618f35dc447e0ec6031c708bfc77a34bef77772f83e94a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let columns : ℕ → (ℕ → ℚ) × (ℕ → ℚ) :=\n    Nat.rec (motive := fun _ => (ℕ → ℚ) × (ℕ → ℚ))\n      ((fun _ => 0), fun m => (-1) ^ m / (m + 1))\n      (fun _ previous => (previous.2, fun m => previous.2 m + previous.1 (m + 1)))\n  let numerator : ℕ → ℤ := fun n => ((columns n).1 0).num\n  ∀ k : ℕ,\n    (numerator (6 * k), numerator (6 * k + 1), numerator (6 * k + 2),\n      numerator (6 * k + 3), numerator (6 * k + 4), numerator (6 * k + 5)) =\n    (0, 1, 1, 1, 0, -1)\n",
+    "state": "preparing",
+    "target_digest": "d93b6c17a923abb0fe587293719c0a05fd8c4697d48fd4420c4ea58f5493160f"
+  },
+  "target_id": "proposition"
+}
