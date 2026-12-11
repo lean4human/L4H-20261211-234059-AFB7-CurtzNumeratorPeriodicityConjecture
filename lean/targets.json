@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-234059-AFB7-CurtzNumeratorPeriodicityConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $B(m,n)$ be the upper triangular array of rational numbers indexed by $0\\le m\\le n$. Its entries are defined by\n$$\n\\begin{aligned}\nB(m,m)&=0,\\\\\nB(m,m+1)&=\\frac{(-1)^m}{m+1},\\\\\nB(m,n)&=B(m+1,n-1)+B(m,n-1)\\qquad(n\\ge m+2).\n\\end{aligned}\n$$\n\nLet $u(n)$ be the signed numerator of $B(0,n)$ in lowest terms with positive denominator. In particular, zero has numerator $0$. Prove that for every nonnegative integer $k$,\n$$\n(u(6k),u(6k+1),u(6k+2),u(6k+3),u(6k+4),u(6k+5))\n=(0,1,1,1,0,-1).\n$$",
+          "title": "The six-period numerator conjecture for Curtz’s rational array",
+          "value": "The conjecture describes how the sign and numerator of the first row repeat despite the varied denominators produced by the recurrence."
+        },
+        "zh": {
+          "statement": "设 $B(m,n)$ 是定义在 $0\\le m\\le n$ 上的有理数上三角数组，其各项由下列规则定义。\n$$\n\\begin{aligned}\nB(m,m)&=0,\\\\\nB(m,m+1)&=\\frac{(-1)^m}{m+1},\\\\\nB(m,n)&=B(m+1,n-1)+B(m,n-1)\\qquad(n\\ge m+2).\n\\end{aligned}\n$$\n\n将 $B(0,n)$ 写成分母为正的最简分数，记其带符号的分子为 $u(n)$。零的分子为 $0$。证明对每个非负整数 $k$，都有\n$$\n(u(6k),u(6k+1),u(6k+2),u(6k+3),u(6k+4),u(6k+5))\n=(0,1,1,1,0,-1).\n$$",
+          "title": "Curtz 有理数数组的分子六周期猜想",
+          "value": "猜想刻画了第一行的最简分子及其符号如何周期重复，而递推产生的分母随下标变化。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Curtz"
+        ],
+        "locator": "Last paragraph of the Comments section, which proposes a period of six for the first-row numerators. The title and the Maple section give the array and its boundary cases, and the Offset section starts the sequence at zero.",
+        "path": "README.md",
+        "prior_credit": "The TrureTuring team formally proved the exact first-row rational values in all six residue classes. Their reduced numerators give the conjectured pattern.",
+        "revision": "9d4e56f3e4ec81ce71278f5c40a098e307085f82",
+        "sha256": "c651b4291f873824ba618f35dc447e0ec6031c708bfc77a34bef77772f83e94a"
+      },
+      "state": "preparing",
+      "target_digest": "d93b6c17a923abb0fe587293719c0a05fd8c4697d48fd4420c4ea58f5493160f"
+    }
+  }
 }
