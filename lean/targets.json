@@ -24,6 +24,30 @@
           "value": "猜想刻画了第一行的最简分子及其符号如何周期重复，而递推产生的分母随下标变化。"
         }
       },
+      "review": {
+        "boundary_cases": "The diagonal is zero. On the next diagonal the sign alternates and the denominator is the row index plus one, which is positive. The block at index zero is included, and rational zero has canonical numerator zero.",
+        "correspondence": {
+          "conclusion": "Every six-entry block starting at a nonnegative multiple of six has signed numerators zero, one, one, one, zero and negative one in that order.",
+          "correspondence": "At absolute column n and row m put d equal to n minus m. The recurrence then reads the entry at row m from distance d minus one and at row m plus one from distance d minus two. Lean advances this pair of distances and projects the signed numerator at row zero.",
+          "definitions": "The coordinate is the distance to the right of the diagonal. The state stores two consecutive distance columns of rational values. The canonical signed numerator at row zero is the integer numerator in lowest terms with positive denominator.",
+          "hypotheses": "All indices are nonnegative integers. The upper-triangle indexing enforces that the column is at least the row. The interior recurrence is applied at distances at least two, after the diagonal and first upper-diagonal values.",
+          "reviewer": "site-review-VRTPpzWio8lkagCtlpGB7-emP4gHomcWGNZ8bM37m18",
+          "scope": "The target covers the complete original Comments assertion about the first-row numerators. The Formula section independently proposes the six reduced denominator values. The fixed TrureTuring declaration proves exact rational values covering both.",
+          "source_statement": "The last Comments paragraph of OEIS A189733 independently conjectures a period of six for the first-row numerators and lists the signed block beginning with zero."
+        },
+        "dependencies": "The frozen proposition uses Mathlib natural numbers, rationals, integer numerators and ordinary recursion on natural numbers. The separate proof cites the pinned upstream theorem for the six exact rational values.",
+        "domains": "The source row, column and block indices are nonnegative. Lean represents the row, distance and block indices by natural numbers, the entries by rationals and the signed numerators by integers.",
+        "evidence": {
+          "audit_sha256": "c9d42ce970f1feda5cabc29692d344f65e6e92b5d0541428007462ccf32b278c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3e743120951856dd70db9e8e093bc9a536a634aaba40e0682d989271a416f1bc"
+        },
+        "nonvacuity": "The two boundary columns and the strictly earlier distance inputs determine the whole upper triangle. There is a first block at index zero, and the source lists its rational entries explicitly.",
+        "preparer": "site-publication-9d4e56f3e4ec81ce71278f5c40a098e307085f82",
+        "reviewer": "site-review-VRTPpzWio8lkagCtlpGB7-emP4gHomcWGNZ8bM37m18",
+        "source_sha256": "c651b4291f873824ba618f35dc447e0ec6031c708bfc77a34bef77772f83e94a",
+        "target_digest": "d93b6c17a923abb0fe587293719c0a05fd8c4697d48fd4420c4ea58f5493160f"
+      },
       "source": {
         "authors": [
           "Paul Curtz"
@@ -34,7 +58,7 @@
         "revision": "9d4e56f3e4ec81ce71278f5c40a098e307085f82",
         "sha256": "c651b4291f873824ba618f35dc447e0ec6031c708bfc77a34bef77772f83e94a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d93b6c17a923abb0fe587293719c0a05fd8c4697d48fd4420c4ea58f5493160f"
     }
   }
